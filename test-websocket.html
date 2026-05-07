@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebSocket Test</title>
+  </head>
+  <body>
+    <h1>WebSocket Echo Test</h1>
+
+    <input type="text" id="messageInput" placeholder="Send a message" />
+    <button id="sendButton">Send</button>
+
+    <h2>Log:</h2>
+    <pre id="log"></pre>
+
+    <script>
+      const log = document.getElementById("log");
+      function addLog(text) {
+        log.textContent += text + "\n";
+      }
+
+      const socket = new WebSocket('ws://localhost:8080/ws');
+
+      socket.onopen = () => {
+        addLog("Connection !OPPENED!");
+      }
+
+      socket.onmessage = (event) => {
+        addLog('Received: ' + event.data);
+      }
+
+      socket.onclose = () => {
+        addLog("Connection !CLOSED!");
+      }
+
+      socket.onerror = (error) => {
+        addLog("!Error Occured!")
+        cnosole.error(error);
+      }
+
+      document.getElementById("sendButton").onclick = () => {
+        const input = document.getElementById("messageInput");
+        const message = input.value;
+        addLog("Sending: " + message);
+        socket.send(message);
+        input.value = "";
+      };
+    </script>
+  </body>
+</html>
